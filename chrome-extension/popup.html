@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReEntry AI Extension</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-root">
+      <header class="popup-header">
+        <h1 class="popup-title">ReEntry AI</h1>
+        <p class="popup-sub">Skill-first job matching without career-gap penalties</p>
+      </header>
+
+      <section class="popup-card">
+        <p class="field-label">Backend &amp; profile status</p>
+        <p id="profile-summary" class="status-text">Checking connection...</p>
+      </section>
+
+      <div class="popup-actions">
+        <button id="analyze-tab-btn" type="button" class="btn-primary">
+          Analyze Current Job Listing
+        </button>
+        <a id="open-dashboard-link" href="http://localhost:3000" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Open ReEntry AI Dashboard
+        </a>
+      </div>
+
+      <section class="popup-settings">
+        <label for="api-url-input" class="field-label">ReEntry AI Backend URL</label>
+        <div class="url-row">
+          <input id="api-url-input" type="url" placeholder="https://..." />
+          <button id="save-url-btn" type="button" class="btn-small">Save</button>
+        </div>
+        <div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: center;">
+          <button id="reset-url-btn" type="button" style="background:none;border:none;padding:0;color:#0f766e;font-size:11px;font-weight:600;cursor:pointer;">
+            Use default URL
+          </button>
+          <button id="test-conn-btn" type="button" style="background:none;border:none;padding:0;color:#334155;font-size:11px;font-weight:600;cursor:pointer;">
+            Test connection
+          </button>
+        </div>
+        <p id="feedback-msg" class="feedback-text"></p>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

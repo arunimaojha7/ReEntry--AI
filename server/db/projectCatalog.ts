@@ -1,0 +1,715 @@
+import type { ProjectCatalogItem } from '../../src/types/reentry.ts';
+
+/**
+ * Developer-provided structured project database.
+ * Project recommendations are strictly retrieved from this database (stored in SQLite)
+ * and any additional projects imported by the developer/user — never hallucinated by AI.
+ */
+export const DEVELOPER_PROJECT_CATALOG: ProjectCatalogItem[] = [
+  {
+    id: 'proj-powerbi-sales-dashboard',
+    title: 'Sales Dashboard Development',
+    category: 'Data Analytics & BI',
+    description:
+      'Build an executive interactive sales and revenue performance dashboard in Power BI using relational datasets, DAX measures, and drill-through KPI views.',
+    skillsCovered: [
+      'Power BI',
+      'Data Visualization',
+      'DAX',
+      'Business Intelligence',
+      'KPI Reporting',
+      'Data Modeling',
+    ],
+    tools: ['Microsoft Power BI Desktop', 'Power Query', 'DAX', 'CSV/SQL Datasets'],
+    difficulty: 'Intermediate',
+    estimatedTime: '6–8 hours',
+    instructions: [
+      'Download a multi-table retail sales dataset (Orders, Customers, Products, Regions) and import into Power BI Desktop.',
+      'Clean missing values and standardize date formats inside Power Query Editor, then build a Star Schema data model.',
+      'Write DAX measures for YoY Revenue Growth, Gross Margin %, Rolling 30-Day Sales, and Customer Retention Rate.',
+      'Design a 2-page interactive dashboard with regional slicers, cohort drill-through, and clean WCAG-accessible visual hierarchy.',
+      'Export a PDF executive summary and publish a portfolio walkthrough documenting business recommendations.',
+    ],
+    learningResources: [
+      {
+        title: 'Microsoft Learn: Model Data in Power BI',
+        url: 'https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/',
+        type: 'Documentation',
+      },
+      {
+        title: 'DAX Guide Reference',
+        url: 'https://dax.guide/',
+        type: 'Guide',
+      },
+    ],
+    expectedOutcomes: [
+      'Demonstrable Power BI portfolio artifact with Star Schema modeling and custom DAX formulas',
+      'Ability to translate raw transactional data into stakeholder-ready visual insights',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-sql-business-analysis',
+    title: 'SQL Business Analysis & Cohort Reporting',
+    category: 'Data Analytics & BI',
+    description:
+      'Solve real commercial analytics questions using advanced SQL queries including window functions, CTEs, cohort retention tables, and query optimization.',
+    skillsCovered: [
+      'Advanced SQL',
+      'SQL',
+      'PostgreSQL',
+      'Data Analysis',
+      'Cohort Analysis',
+      'Query Optimization',
+    ],
+    tools: ['PostgreSQL', 'SQLite', 'DBeaver', 'GitHub'],
+    difficulty: 'Intermediate',
+    estimatedTime: '5–7 hours',
+    instructions: [
+      'Load a normalized e-commerce relational schema (users, orders, order_items, payments, refunds) into SQLite or PostgreSQL.',
+      'Write Common Table Expressions (CTEs) and window functions (ROW_NUMBER, LAG, LEAD, SUM OVER) to calculate monthly cohort retention and LTV.',
+      'Identify revenue leakage points including cart abandonment proxies, refund spikes by SKU, and repeat-purchase intervals.',
+      'Inspect query execution plans using EXPLAIN ANALYZE and add appropriate composite indexes.',
+      'Publish annotated SQL scripts and a concise findings report in a public GitHub repository.',
+    ],
+    learningResources: [
+      {
+        title: 'PostgreSQL Window Functions Documentation',
+        url: 'https://www.postgresql.org/docs/current/tutorial-window.html',
+        type: 'Documentation',
+      },
+      {
+        title: 'Mode Analytics SQL Tutorial',
+        url: 'https://mode.com/sql-tutorial/',
+        type: 'Tutorial',
+      },
+    ],
+    expectedOutcomes: [
+      'Portfolio repository of production-grade analytical SQL queries using CTEs and window functions',
+      'Proven ability to answer business KPI questions directly from relational databases',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-tableau-bi-dashboard',
+    title: 'Business Intelligence Dashboard in Tableau',
+    category: 'Data Analytics & BI',
+    description:
+      'Create an interactive multi-view Tableau workbook analyzing operations, regional profitability, and customer segmentation with parameter-driven storytelling.',
+    skillsCovered: [
+      'Tableau',
+      'Data Visualization',
+      'Business Intelligence',
+      'Dashboard Design',
+      'Data Storytelling',
+    ],
+    tools: ['Tableau Public', 'Calculated Fields', 'LOD Expressions'],
+    difficulty: 'Intermediate',
+    estimatedTime: '5–6 hours',
+    instructions: [
+      'Connect Tableau Public to a multi-region operational dataset with geographic and temporal dimensions.',
+      'Create Level of Detail (LOD) expressions to compare regional performance against national medians.',
+      'Build interactive filters, dynamic metric-switch parameters, and tooltip drilldowns across three coordinated views.',
+      'Publish the live workbook to Tableau Public with clear narrative annotations explaining key anomalies.',
+    ],
+    learningResources: [
+      {
+        title: 'Tableau Free Training Videos',
+        url: 'https://www.tableau.com/learn/training',
+        type: 'Tutorial',
+      },
+      {
+        title: 'Understanding Level of Detail (LOD) Expressions',
+        url: 'https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Live shareable Tableau Public portfolio dashboard demonstrating LOD calculations and parameters',
+      'Clear evidence of executive data storytelling and visual analytics fluency',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-python-eda-pipeline',
+    title: 'Python Exploratory Data Analysis & Automation',
+    category: 'Data Science & Python',
+    description:
+      'Build a reproducible Python data cleaning, statistical analysis, and automated reporting workflow using Pandas, NumPy, and Matplotlib/Seaborn.',
+    skillsCovered: [
+      'Python',
+      'Pandas',
+      'NumPy',
+      'Data Cleaning',
+      'Exploratory Data Analysis',
+      'Statistical Analysis',
+      'Data Visualization',
+    ],
+    tools: ['Python 3', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter Notebook'],
+    difficulty: 'Beginner',
+    estimatedTime: '6–8 hours',
+    instructions: [
+      'Ingest a messy real-world CSV/JSON dataset containing duplicates, missing values, and inconsistent date/currency formats.',
+      'Write modular Python preprocessing functions with automated data-quality assertions.',
+      'Perform hypothesis testing (t-tests / chi-square) and correlation analysis to validate business assumptions.',
+      'Generate publication-ready visualizations and export an automated summary report.',
+    ],
+    learningResources: [
+      {
+        title: 'Pandas Official User Guide',
+        url: 'https://pandas.pydata.org/docs/user_guide/index.html',
+        type: 'Documentation',
+      },
+      {
+        title: 'Seaborn Statistical Data Visualization',
+        url: 'https://seaborn.pydata.org/tutorial.html',
+        type: 'Tutorial',
+      },
+    ],
+    expectedOutcomes: [
+      'Clean, reproducible Python EDA repository showcasing Pandas transformations and statistical rigor',
+      'Documented data-quality validation pipeline ready to discuss in technical interviews',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-excel-financial-modeling',
+    title: 'Dynamic Financial & Operations Forecasting Model',
+    category: 'Finance & Operations',
+    description:
+      'Design an automated multi-scenario financial and operational forecasting workbook using Excel Power Query, Pivot Tables, XLOOKUP, and sensitivity analysis.',
+    skillsCovered: [
+      'Excel',
+      'Advanced Excel',
+      'Financial Modeling',
+      'Forecasting',
+      'Pivot Tables',
+      'Power Query',
+      'Variance Analysis',
+    ],
+    tools: ['Microsoft Excel', 'Power Query', 'Pivot Tables', 'Data Tables'],
+    difficulty: 'Intermediate',
+    estimatedTime: '4–6 hours',
+    instructions: [
+      'Structure a 3-sheet workbook separating raw inputs, calculation engine, and executive summary.',
+      'Use Power Query to normalize monthly budget vs actual expense feeds without manual copy-pasting.',
+      'Implement dynamic XLOOKUP/INDEX-MATCH formulas and a 3-scenario toggle (Base, Upside, Downside).',
+      'Create variance waterfalls and sensitivity matrices highlighting key margin drivers.',
+    ],
+    learningResources: [
+      {
+        title: 'Microsoft Excel Power Query Overview',
+        url: 'https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Audit-ready financial forecasting workbook with automated refresh and scenario modeling',
+      'Practical demonstration of advanced spreadsheet engineering for analyst and finance roles',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-react-typescript-dashboard',
+    title: 'Accessible React & TypeScript Web Application',
+    category: 'Frontend Engineering',
+    description:
+      'Develop a responsive, strongly typed React + TypeScript application consuming REST APIs with state management, form validation, and WCAG accessibility.',
+    skillsCovered: [
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Tailwind CSS',
+      'REST APIs',
+      'Accessibility',
+      'Frontend Development',
+    ],
+    tools: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest'],
+    difficulty: 'Intermediate',
+    estimatedTime: '8–10 hours',
+    instructions: [
+      'Scaffold a Vite + React + TypeScript project with strict TypeScript compiler checks enabled.',
+      'Build reusable typed components including searchable data tables, filter bars, and accessible modal dialogs.',
+      'Integrate live REST API fetching with proper loading skeletons, error boundaries, and debounced search.',
+      'Write unit and component tests with Vitest/Testing Library and verify keyboard navigation across all flows.',
+    ],
+    learningResources: [
+      {
+        title: 'React Official Documentation',
+        url: 'https://react.dev/learn',
+        type: 'Documentation',
+      },
+      {
+        title: 'TypeScript Handbook',
+        url: 'https://www.typescriptlang.org/docs/handbook/intro.html',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Deployed, strictly typed React + TypeScript web app with clean component architecture',
+      'Automated test coverage demonstrating modern frontend engineering standards',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-nodejs-rest-api',
+    title: 'Production REST API with Auth & Database Persistence',
+    category: 'Backend Engineering',
+    description:
+      'Architect and build a modular RESTful backend service with input validation, role-based access control, relational persistence, and OpenAPI documentation.',
+    skillsCovered: [
+      'Node.js',
+      'Express',
+      'REST APIs',
+      'Backend Development',
+      'SQL',
+      'Authentication',
+      'API Design',
+      'TypeScript',
+    ],
+    tools: ['Node.js', 'Express', 'PostgreSQL/SQLite', 'Zod', 'Swagger/OpenAPI'],
+    difficulty: 'Intermediate',
+    estimatedTime: '8–12 hours',
+    instructions: [
+      'Design a clean relational schema and REST resource hierarchy with proper HTTP status codes.',
+      'Implement strict request payload validation, parameterized database queries, and centralized error handling.',
+      'Add secure password hashing and token-based authentication middleware with ownership checks.',
+      'Document every endpoint in an OpenAPI spec and write integration tests covering happy paths and edge cases.',
+    ],
+    learningResources: [
+      {
+        title: 'Express Production Best Practices',
+        url: 'https://expressjs.com/en/advanced/best-practice-security.html',
+        type: 'Guide',
+      },
+    ],
+    expectedOutcomes: [
+      'Well-documented backend service demonstrating secure API design and relational persistence',
+      'Clear engineering talking points on validation, auth boundaries, and error resilience',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-fastapi-python-service',
+    title: 'Python FastAPI Microservice & Async Data Pipeline',
+    category: 'Backend Engineering',
+    description:
+      'Build a typed Python FastAPI service featuring Pydantic validation, SQLAlchemy ORM models, background job processing, and Pytest integration tests.',
+    skillsCovered: [
+      'Python',
+      'FastAPI',
+      'REST APIs',
+      'SQLAlchemy',
+      'Pytest',
+      'Backend Development',
+      'Pydantic',
+    ],
+    tools: ['Python', 'FastAPI', 'Pydantic', 'SQLite/PostgreSQL', 'Pytest'],
+    difficulty: 'Intermediate',
+    estimatedTime: '7–9 hours',
+    instructions: [
+      'Create a modular FastAPI project with separate routers, schemas, models, and service layers.',
+      'Define Pydantic request/response models and automatic OpenAPI docs.',
+      'Connect SQLAlchemy for CRUD persistence and implement pagination and filtering.',
+      'Write a Pytest suite testing validation errors, database state, and endpoint responses.',
+    ],
+    learningResources: [
+      {
+        title: 'FastAPI Official Tutorial',
+        url: 'https://fastapi.tiangolo.com/tutorial/',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Production-patterned Python FastAPI service with automated OpenAPI docs and Pytest suite',
+      'Strong evidence of modern Python backend competency',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-docker-cicd-cloud',
+    title: 'Containerized App Deployment with Docker & CI/CD',
+    category: 'Cloud & DevOps',
+    description:
+      'Containerize a full-stack service with multi-stage Dockerfiles, automate lint/test/build workflows in GitHub Actions, and deploy with health checks.',
+    skillsCovered: [
+      'Docker',
+      'CI/CD',
+      'GitHub Actions',
+      'Cloud Deployment',
+      'Linux',
+      'AWS',
+      'DevOps',
+      'Git',
+    ],
+    tools: ['Docker', 'Docker Compose', 'GitHub Actions', 'Linux Shell'],
+    difficulty: 'Intermediate',
+    estimatedTime: '6–8 hours',
+    instructions: [
+      'Write an optimized multi-stage Dockerfile using non-root container execution and minimal base images.',
+      'Configure Docker Compose to run the application and database together with health checks.',
+      'Author a GitHub Actions pipeline that runs linting, automated tests, and container image builds on pull requests.',
+      'Document environment configuration, logging strategy, and rollback procedures in a deployment runbook.',
+    ],
+    learningResources: [
+      {
+        title: 'Docker Multi-Stage Builds Guide',
+        url: 'https://docs.docker.com/build/building/multi-stage/',
+        type: 'Documentation',
+      },
+      {
+        title: 'GitHub Actions Quickstart',
+        url: 'https://docs.github.com/en/actions/quickstart',
+        type: 'Guide',
+      },
+    ],
+    expectedOutcomes: [
+      'Reproducible containerized deployment setup with working automated CI pipeline',
+      'Practical command of modern cloud release workflows',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-ml-customer-churn',
+    title: 'Applied Machine Learning: Customer Churn Prediction',
+    category: 'Data Science & ML',
+    description:
+      'Train, evaluate, and explain a supervised classification pipeline predicting customer churn with feature engineering, cross-validation, and SHAP interpretability.',
+    skillsCovered: [
+      'Machine Learning',
+      'Scikit-Learn',
+      'Python',
+      'Feature Engineering',
+      'Model Evaluation',
+      'Statistics',
+      'Pandas',
+    ],
+    tools: ['Python', 'Scikit-Learn', 'Pandas', 'SHAP', 'Jupyter'],
+    difficulty: 'Advanced',
+    estimatedTime: '8–10 hours',
+    instructions: [
+      'Explore class imbalance and feature distributions in a subscription churn dataset.',
+      'Build a leak-free Scikit-Learn Pipeline with imputation, encoding, and scaling inside stratified k-fold cross-validation.',
+      'Compare Logistic Regression, Random Forest, and Gradient Boosting using ROC-AUC and Precision-Recall curves.',
+      'Generate SHAP feature importance plots to translate model predictions into actionable retention playbooks.',
+    ],
+    learningResources: [
+      {
+        title: 'Scikit-Learn User Guide',
+        url: 'https://scikit-learn.org/stable/user_guide.html',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'End-to-end ML pipeline demonstrating rigorous evaluation without data leakage',
+      'Business-oriented model explainability report suitable for DS/ML interviews',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-qa-playwright-automation',
+    title: 'End-to-End Test Automation Suite with Playwright',
+    category: 'QA & Test Engineering',
+    description:
+      'Build a maintainable cross-browser automated test suite covering critical user journeys, API contract checks, and CI HTML test reporting.',
+    skillsCovered: [
+      'Test Automation',
+      'Playwright',
+      'QA Testing',
+      'API Testing',
+      'JavaScript',
+      'TypeScript',
+      'CI/CD',
+      'Bug Reporting',
+    ],
+    tools: ['Playwright', 'TypeScript', 'GitHub Actions', 'Postman'],
+    difficulty: 'Beginner',
+    estimatedTime: '5–7 hours',
+    instructions: [
+      'Create a Page Object Model (POM) test architecture targeting a sample e-commerce web application.',
+      'Automate core end-to-end journeys: search, cart mutation, checkout validation, and responsive viewport checks.',
+      'Add REST API contract assertions verifying status codes and response payload structure.',
+      'Configure Playwright trace viewer and HTML reporting inside a GitHub Actions workflow.',
+    ],
+    learningResources: [
+      {
+        title: 'Playwright Official Getting Started',
+        url: 'https://playwright.dev/docs/intro',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Working cross-browser automation repository with Page Object Model structure',
+      'Demonstrated fluency in automated regression and API quality assurance',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-product-prd-roadmap',
+    title: 'Product Discovery, PRD & Metrics Roadmap Case Study',
+    category: 'Product Management',
+    description:
+      'Author a comprehensive Product Requirements Document (PRD), prioritization framework (RICE), experimentation plan, and North Star KPI tree for a real product workflow.',
+    skillsCovered: [
+      'Product Management',
+      'Product Strategy',
+      'Agile',
+      'Scrum',
+      'User Research',
+      'Stakeholder Management',
+      'A/B Testing',
+      'Roadmap Planning',
+      'Jira',
+    ],
+    tools: ['Notion/Docs', 'Figma/Whimsical', 'Jira', 'SQL/Analytics Metrics'],
+    difficulty: 'Intermediate',
+    estimatedTime: '6–8 hours',
+    instructions: [
+      'Identify a high-friction user workflow in an existing digital product and synthesize 5 structured user problem statements.',
+      'Define success metrics (North Star, guardrail metrics, and leading indicators) and draft an A/B experiment design.',
+      'Write a full PRD with user stories, acceptance criteria, edge cases, and phased release milestones.',
+      'Build a RICE-scored quarterly roadmap and executive stakeholder pitch deck.',
+    ],
+    learningResources: [
+      {
+        title: 'Atlassian Agile Product Management Guide',
+        url: 'https://www.atlassian.com/agile/product-management',
+        type: 'Guide',
+      },
+    ],
+    expectedOutcomes: [
+      'Executive-grade PRD and roadmap case study ready to present in PM portfolio reviews',
+      'Clear evidence of structured prioritization, experimentation, and cross-functional communication',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-figma-ux-redesign',
+    title: 'End-to-End UX Research & Figma Design System',
+    category: 'UX / Product Design',
+    description:
+      'Conduct heuristic usability evaluation, build an accessible Figma component library with auto-layout and design tokens, and validate a clickable prototype.',
+    skillsCovered: [
+      'Figma',
+      'UI/UX Design',
+      'Design Systems',
+      'Wireframing',
+      'Prototyping',
+      'User Research',
+      'Usability Testing',
+      'Accessibility',
+    ],
+    tools: ['Figma', 'FigJam', 'WCAG Contrast Checker'],
+    difficulty: 'Intermediate',
+    estimatedTime: '7–10 hours',
+    instructions: [
+      'Audit an existing onboarding or booking flow using Nielsen usability heuristics and document friction points.',
+      'Build a modular Figma design system with color variables, typography scale, and responsive Auto Layout components.',
+      'Design high-fidelity desktop and mobile frames linked into an interactive prototype.',
+      'Run 3 structured usability walkthroughs and document concrete before/after design iterations.',
+    ],
+    learningResources: [
+      {
+        title: 'Figma Learn: Design Systems & Auto Layout',
+        url: 'https://help.figma.com/hc/en-us/categories/360002051613',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Shareable Figma component library and interactive prototype backed by usability findings',
+      'Demonstrated mastery of modern UI systems and accessibility standards',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-digital-marketing-ga4',
+    title: 'Multi-Channel Growth Analytics & SEO Audit',
+    category: 'Marketing & Growth',
+    description:
+      'Execute a technical SEO audit, build a GA4 funnel conversion model, and design a measurable content and paid-acquisition campaign plan.',
+    skillsCovered: [
+      'SEO',
+      'Google Analytics',
+      'GA4',
+      'Digital Marketing',
+      'Content Strategy',
+      'Campaign Analytics',
+      'Conversion Rate Optimization',
+    ],
+    tools: ['Google Analytics 4', 'Google Search Console', 'Looker Studio', 'Spreadsheets'],
+    difficulty: 'Beginner',
+    estimatedTime: '5–6 hours',
+    instructions: [
+      'Audit a live web property for crawlability, Core Web Vitals, keyword gaps, and on-page metadata structure.',
+      'Map a full acquisition-to-conversion event taxonomy for Google Analytics 4.',
+      'Create a Looker Studio performance tracker comparing channel CAC, bounce rate, and conversion attribution.',
+      'Deliver a 90-day prioritized growth roadmap with measurable KPI targets.',
+    ],
+    learningResources: [
+      {
+        title: 'Google Search Central SEO Starter Guide',
+        url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
+        type: 'Guide',
+      },
+    ],
+    expectedOutcomes: [
+      'Actionable SEO & analytics portfolio audit demonstrating data-backed marketing judgment',
+      'Live Looker Studio reporting template connecting campaign spend to conversion outcomes',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-aws-cloud-architecture',
+    title: 'Serverless Cloud Architecture & Infrastructure as Code',
+    category: 'Cloud & DevOps',
+    description:
+      'Design and codify a resilient cloud-native architecture using AWS primitives (S3, Lambda, API Gateway, DynamoDB/RDS) and Terraform IAM least-privilege policies.',
+    skillsCovered: [
+      'AWS',
+      'Cloud Architecture',
+      'Terraform',
+      'Infrastructure as Code',
+      'Serverless',
+      'Cloud Security',
+      'IAM',
+    ],
+    tools: ['AWS Free Tier', 'Terraform', 'AWS CLI', 'Architecture Diagrams'],
+    difficulty: 'Advanced',
+    estimatedTime: '8–10 hours',
+    instructions: [
+      'Draft an architecture diagram with network isolation, storage, compute, and monitoring components.',
+      'Write modular Terraform HCL configurations provisioning API Gateway, Lambda, and storage with least-privilege IAM roles.',
+      'Configure structured CloudWatch logging, alarms, and budget alerts.',
+      'Document cost estimation and disaster-recovery trade-offs in a technical Architecture Decision Record (ADR).',
+    ],
+    learningResources: [
+      {
+        title: 'AWS Well-Architected Framework',
+        url: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html',
+        type: 'Documentation',
+      },
+      {
+        title: 'HashiCorp Terraform Tutorials',
+        url: 'https://developer.hashicorp.com/terraform/tutorials',
+        type: 'Tutorial',
+      },
+    ],
+    expectedOutcomes: [
+      'Version-controlled Terraform modules and Well-Architected ADR portfolio artifact',
+      'Concrete proof of hands-on cloud security and IaC proficiency',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-hr-people-analytics',
+    title: 'People Analytics & Talent Funnel Dashboard',
+    category: 'HR & People Operations',
+    description:
+      'Analyze hiring funnel velocity, retention cohorts, and compensation equity metrics to build an actionable HR leadership briefing.',
+    skillsCovered: [
+      'People Analytics',
+      'HR Operations',
+      'Talent Acquisition',
+      'Excel',
+      'Data Visualization',
+      'Stakeholder Communication',
+      'Workforce Planning',
+    ],
+    tools: ['Excel / Google Sheets', 'Power BI / Looker Studio', 'Slide Deck'],
+    difficulty: 'Beginner',
+    estimatedTime: '4–6 hours',
+    instructions: [
+      'Clean an anonymized HR dataset containing recruiting stages, tenure, department transfers, and exit reasons.',
+      'Compute time-to-fill, offer acceptance rate, 90-day retention, and attrition rates by department.',
+      'Build a visual dashboard spotlighting bottlenecks and equitable hiring opportunities.',
+      'Write a 1-page executive memo proposing 3 concrete process improvements.',
+    ],
+    learningResources: [
+      {
+        title: 'SHRM People Analytics Fundamentals',
+        url: 'https://www.shrm.org/topics-tools/topics/hr-metrics-analytics',
+        type: 'Guide',
+      },
+    ],
+    expectedOutcomes: [
+      'Executive-ready HR analytics workbook and leadership briefing',
+      'Strong evidence of analytical People Operations capability',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-agile-delivery-playbook',
+    title: 'Cross-Functional Program Delivery & Risk Register',
+    category: 'Project & Program Management',
+    description:
+      'Build an end-to-end Agile/Hybrid delivery workspace including sprint cadence, dependency map, RAID risk register, and stakeholder communication plan.',
+    skillsCovered: [
+      'Project Management',
+      'Program Management',
+      'Agile',
+      'Scrum',
+      'Jira',
+      'Risk Management',
+      'Stakeholder Management',
+      'Communication',
+    ],
+    tools: ['Jira / Linear', 'Confluence / Notion', 'Gantt & RAID Templates'],
+    difficulty: 'Beginner',
+    estimatedTime: '4–5 hours',
+    instructions: [
+      'Scope a 12-week cross-functional product launch spanning engineering, design, QA, and go-to-market teams.',
+      'Construct a WBS milestone schedule, Jira epic/story backlog, and sprint capacity tracker.',
+      'Create a comprehensive RAID log (Risks, Assumptions, Issues, Dependencies) with mitigation owners.',
+      'Draft weekly executive status update templates designed for crisp decision-making.',
+    ],
+    learningResources: [
+      {
+        title: 'Scrum Guide Official',
+        url: 'https://scrumguides.org/scrum-guide.html',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Complete reusable program delivery toolkit and RAID risk framework',
+      'Tangible demonstration of structured execution and stakeholder alignment',
+    ],
+    source: 'curated',
+  },
+  {
+    id: 'proj-java-spring-service',
+    title: 'Enterprise REST Service with Java & Spring Boot',
+    category: 'Backend Engineering',
+    description:
+      'Develop a clean layered Java Spring Boot microservice with JPA persistence, bean validation, JUnit tests, and OpenAPI documentation.',
+    skillsCovered: [
+      'Java',
+      'Spring Boot',
+      'REST APIs',
+      'SQL',
+      'JUnit',
+      'Microservices',
+      'Backend Development',
+    ],
+    tools: ['Java 21', 'Spring Boot 3', 'Maven/Gradle', 'JUnit 5', 'PostgreSQL/H2'],
+    difficulty: 'Intermediate',
+    estimatedTime: '8–10 hours',
+    instructions: [
+      'Bootstrap a Spring Boot service with Controller, Service, and Repository layers.',
+      'Model domain entities with Spring Data JPA and enforce request constraints using Jakarta Validation.',
+      'Add global @RestControllerAdvice error formatting and Springdoc OpenAPI UI.',
+      'Write unit and MockMvc integration tests achieving strong branch coverage.',
+    ],
+    learningResources: [
+      {
+        title: 'Spring Boot Official Guides',
+        url: 'https://spring.io/guides',
+        type: 'Documentation',
+      },
+    ],
+    expectedOutcomes: [
+      'Clean Java Spring Boot portfolio repository following enterprise conventions',
+      'Verified competency in modern JVM backend engineering and automated testing',
+    ],
+    source: 'curated',
+  },
+];

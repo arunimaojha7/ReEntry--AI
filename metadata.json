@@ -1,0 +1,6 @@
+{
+  "name": "ReEntry AI",
+  "description": "AI-powered job matching browser extension and skills dashboard helping women return to work based on competencies rather than employment gaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
